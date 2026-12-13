@@ -1,0 +1,15 @@
+extends ../layout/page.pug
+
+block content
+  form(action="/articles" method="post")
+    div
+      label Название
+        input(type="text" name="title" value=values.title)
+      if errors.title
+        p= errors.title
+    div
+      label Текст
+        textarea(name="text")= values.text
+      if errors.text
+        p= errors.text
+    input(type="submit" value="Создать")

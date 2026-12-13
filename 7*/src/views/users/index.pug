@@ -1,0 +1,19 @@
+extends ../layout/page.pug
+
+block content
+  h1 Пользователи
+  form(action="/users" method="get")
+    input(type="text" name="term" value=term)
+    button(type="submit") Найти
+  if users.length
+    table
+      thead
+        tr
+          th Username
+          th Email
+      tbody
+        each user in users
+          tr
+            td
+              a(href=`/users/${user.id}`)= user.username
+            td= user.email
